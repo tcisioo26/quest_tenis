@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RunTech Quest — Tênis de Corrida em 3D</title>
+  <meta name="description" content="Explore os principais tênis de corrida e suas tecnologias em realidade virtual no Meta Quest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f172a" />
+
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  <script src="https://unpkg.com/aframe-extras@6.3.1/dist/aframe-extras.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="ui-overlay">
+    <header>
+      <h1>RunTech <span>Quest</span></h1>
+      <p id="subtitle">Tênis de corrida e tecnologias em 3D</p>
+    </header>
+    <div id="entry-controls" class="controls">
+      <button id="btn-enter-vr" class="btn btn-primary">Entrar em Realidade Virtual</button>
+      <button id="btn-explore" class="btn btn-outline" style="display:none;">Explorar Tênis</button>
+    </div>
+    <div id="instructions" class="hint">
+      🎮 Use o controle do Quest para selecionar os tênis<br/>
+      👁️ Ou fique olhando para ativar (gaze cursor)
+    </div>
+  </div>
+
+  <a-scene
+    id="vr-scene"
+    embedded
+    background="color: #050505"
+    fog="color: #050505; near: 1; far: 20"
+    renderer="logarithmicDepthBuffer: true; physicallyCorrectLights: true"
+  >
+    <a-light type="ambient" color="#ffffff" intensity="0.6"></a-light>
+    <a-light type="directional" color="#ffffff" intensity="1.2" position="5 10 7"></a-light>
+    <a-light type="hemisphere" color="#4a90e2" intensity="0.5" position="0 5 0"></a-light>
+
+    <a-plane id="floor" rotation="-90 0 0" width="20" height="20" color="#111827" material="roughness: 0.8; metalness: 0.1; repeat: 4 4"></a-plane>
+    <a-sky color="#0b0f19"></a-sky>
+
+    <a-camera id="camera" look-controls="enabled: true" wasd-controls="enabled: false">
+      <a-cursor id="gaze-cursor" color="#00d4ff" fuse="true" fuse-timeout="1500" raycaster="objects: .shoe" cursor="origin: .camera"></a-cursor>
+      <a-entity id="hand-left" laser-controls="hand: left" oculus-touch-controls="hand: left" visible="true"></a-entity>
+      <a-entity id="hand-right" laser-controls="hand: right" oculus-touch-controls="hand: right" visible="true"></a-entity>
+    </a-camera>
+    <a-entity
+      id="shoe-1"
+      class="shoe clickable"
+      position="-2.5 0 -3"
+      rotation="0 45 0"
+      scale="1.2 1.2 1.2"
+      data-name="Nike Air Max"
+      data-tech="Amortecimento Air Max visível no calcanhar + espuma React"
+      data-desc="O clássico amortecimento a ar da Nike. Ideal para corridas longas com conforto máximo."
+    >
+      <a-box color="#ef4444" opacity="0.9" width="0.5" height="0.25" depth="1.2"></a-box>
+      <a-cylinder color="#10b981" radius="0.2" height="0.15" position="0 0.125 0"></a-cylinder>
+      <a-entity class="hotspot" position="0 0.4 0.6" geometry="primitive: sphere; radius: 0.12" material="color: #00d4ff; emissive: #00d4ff" animation__pulse="property: scale; start: 1 1 1; to: 1.3 1.3 1.3; dur: 1500; loop: true; easing: easeInOutQuad"></a-entity>
+    </a-entity>
+
+    <a-entity
+      id="shoe-2"
+      class="shoe clickable"
+      position="0 0 -3"
+      rotation="0 90 0"
+      scale="1.1 1.1 1.1"
+      data-name="Adidas Ultraboost"
+      data-tech="Solado Boost de TPU + Primeknit + Torsion System"
+      data-desc="Retorno de energia excepcional. Maciez responsiva para treinos diários e velocidade."
+    >
+      <a-box color="#3b82f6" opacity="0.9" width="0.5" height="0.25" depth="1.2"></a-box>
+      <a-cylinder color="#f59e0b" radius="0.2" height="0.15" position="0 0.125 0"></a-cylinder>
+      <a-entity class="hotspot" position="0 0.4 0.6" geometry="primitive: sphere; radius: 0.12" material="color: #00d4ff; emissive: #00d4ff" animation__pulse="property: scale; start: 1 1 1; to: 1.3 1.3 1.3; dur: 1500; loop: true; easing: easeInOutQuad"></a-entity>
+    </a-entity>
+
+    <a-entity
+      id="shoe-3"
+      class="shoe clickable"
+      position="2.5 0 -3"
+      rotation="0 135 0"
+      scale="1.0 1.0 1.0"
+      data-name="Nike Pegasus"
+      data-tech="Espuma ReactX + Zoom Air unit + malha respirável"
+      data-desc="Versatilidade para todo tipo de corrida. Equilíbrio entre leveza, durabilidade e resposta."
+    >
+      <a-box color="#8b5cf6" opacity="0.9" width="0.5" height="0.25" depth="1.2"></a-box>
+      <a-cylinder color="#f43f5e" radius="0.2" height="0.15" position="0 0.125 0"></a-cylinder>
+      <a-entity class="hotspot" position="0 0.4 0.6" geometry="primitive: sphere; radius: 0.12" material="color: #00d4ff; emissive: #00d4ff" animation__pulse="property: scale; start: 1 1 1; to: 1.3 1.3 1.3; dur: 1500; loop: true; easing: easeInOutQuad"></a-entity>
+    </a-entity>
+
+    <a-entity
+      id="shoe-4"
+      class="shoe clickable"
+      position="-2.5 0 -6"
+      rotation="0 -45 0"
+      scale="1.15 1.15 1.15"
+      data-name="Asics Novablast"
+      data-tech="Espuma FF Blast+ + geometry de solado trampolim"
+      data-desc="Sensação de salto leve e divertido. Perfeito para corridas rápidas e intervalados."
+    >
+      <a-box color="#f59e0b" opacity="0.9" width="0.5" height="0.25" depth="1.2"></a-box>
+      <a-cylinder color="#ec4899" radius="0.2" height="0.15" position="0 0.125 0"></a-cylinder>
+      <a-entity class="hotspot" position="0 0.4 0.6" geometry="primitive: sphere; radius: 0.12" material="color: #00d4ff; emissive: #00d4ff" animation__pulse="property: scale; start: 1 1 1; to: 1.3 1.3 1.3; dur: 1500; loop: true; easing: easeInOutQuad"></a-entity>
+    </a-entity>
+
+    <a-entity text="value: RUNTECH QUEST; color: #fff; align: center; width: 6; baselineshift: -20; letterSpacing: 5" position="0 2 -4"></a-entity>
+
+    <a-entity id="info-panel" visible="false">
+      <a-plane id="panel-bg" position="0 0 -1.5" rotation="0 180 0" width="3.2" height="2.4" color="#0f172a" material="opacity: 0.95; transparent: true; side: double"></a-plane>
+      <a-entity id="panel-title" text="value: Tênis Selecionado; color: #fff; align: center; width: 3; baselineshift: -40" position="0 0.8 -1.4"></a-entity>
+      <a-entity id="panel-tech" text="value: Tecnologia; color: #22d3ee; align: center; width: 3; baselineshift: 0" position="0 0.2 -1.4"></a-entity>
+      <a-entity id="panel-desc" text="value: Descrição; color: #e2e8f0; align: center; width: 3; baselineshift: 40" position="0 -0.4 -1.4"></a-entity>
+      <a-entity id="panel-close-hint" text="value: Aperte o gatilho para fechar; color: #94a3b8; align: center; width: 3; baselineshift: 90" position="0 -1.0 -1.4"></a-entity>
+    </a-entity>
+
+    <a-entity text="value: 📦 Substitua os boxes por modelos .glb reais
+Exemplo: &lt;a-gltf-model src=&quot;modelos/airmax.glb&quot;&gt;
+      ; color: #64748b; align: center; width: 8" position="0 4 -8"></a-entity>
+  </a-scene>
+  <script src="app.js"></script>
+</body>
+</html>
